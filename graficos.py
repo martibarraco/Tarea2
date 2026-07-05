@@ -286,56 +286,6 @@ def diagrama_dispersion_gasto():
 
     print("Diagrama de dispersión generado.")
 
-def calculo():
-    
-    variables_gasto = [
-        "GastoTotal",
-        "GastoAlojamiento",
-        "GastoAlimentacion",
-        "GastoTransporteInternac",
-        "GastoCultural",
-        "GastoTours",
-        "GastoCompras",
-        "GastoResto"
-    ]
-
-    Z = 1.96
-
-    resultados = []
-
-    for variable in variables_gasto:
-
-        datos = df[variable].dropna()
-
-        n = len(datos)
-        media = datos.mean()
-        desvio = datos.std(ddof=1)
-
-        error = Z * desvio / np.sqrt(n)
-
-        li = media - error
-        ls = media + error
-
-        resultados.append([
-            variable,
-            round(media,2),
-            round(desvio,2),
-            round(li,2),
-            round(ls,2)
-        ])
-
-    tabla = pd.DataFrame(
-        resultados,
-        columns=[
-            "Variable",
-            "Media",
-            "Desvío",
-            "Límite inferior",
-            "Límite superior"
-        ]
-    )
-   
-    print(tabla)
 
 # EJECUCIÓN
 
@@ -346,6 +296,5 @@ if __name__ == "__main__":
     histograma_gasto()
     diagrama_cajas_gasto()
     diagrama_dispersion_gasto()
-    calculo()
 
     print("\nTodos los gráficos fueron generados correctamente.")
